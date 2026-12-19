@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raga &amp; Riff Academy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d45'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23f7f6ef'%3E%E2%99%AA%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Demonstration website for a fictional music academy: courses, batch schedule and trial enquiry form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Young+Serif&display=swap">
+<style>
+:root{--emerald:#0b5d45;--emerald-dark:#073f2f;--cream:#f7f6ef;--bg:#f7f6ef;--surface:#fffef9;--field:#fff;--soft:#dcebe2;--ink:#14261f;--accent:#0b5d45;--accent-ink:#0b5d45;--btn:#0b5d45;--line:#a9c6b7;--line2:#cfdfd5;--fieldline:#66877a;--error:#a12622;--ok-bg:#d7ecdf;--ok-fg:#07513a;--few-bg:#fbe9b7;--few-fg:#6b4a00;--full-bg:#f6d5d3;--full-fg:#86201c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--emerald-dark:#04261c;--bg:#0d1a15;--surface:#14251e;--field:#10201a;--soft:#12261e;--ink:#e6efe9;--accent:#5fd1a6;--accent-ink:#7fe0bb;--btn:#0b6b4e;--line:#2c4a3e;--line2:#24403a;--fieldline:#5a8272;--error:#ff9d97;--ok-bg:#164232;--ok-fg:#a6ecd0;--few-bg:#4a3a0c;--few-fg:#fbe19a;--full-bg:#4d1f1d;--full-fg:#ffc4c0;color-scheme:dark}}
+:root[data-theme="dark"]{--emerald-dark:#04261c;--bg:#0d1a15;--surface:#14251e;--field:#10201a;--soft:#12261e;--ink:#e6efe9;--accent:#5fd1a6;--accent-ink:#7fe0bb;--btn:#0b6b4e;--line:#2c4a3e;--line2:#24403a;--fieldline:#5a8272;--error:#ff9d97;--ok-bg:#164232;--ok-fg:#a6ecd0;--few-bg:#4a3a0c;--few-fg:#fbe19a;--full-bg:#4d1f1d;--full-fg:#ffc4c0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.2;margin:0 0 .6rem;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.6rem)}
+h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;z-index:20;background:var(--field);color:var(--ink);padding:.5rem 1rem}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--emerald-dark);color:var(--cream)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:4rem}
+.site-header a{color:inherit;text-decoration:none}
+.brand{font:1.3rem "Young Serif",Georgia,serif}
+nav{display:flex;gap:1.5rem}
+nav a{padding:.5rem 0}
+nav a:hover{text-decoration:underline}
+.menu-btn{display:none;background:none;color:inherit;border:1px solid currentColor;border-radius:6px;padding:.45rem .9rem;font:inherit}
+
+.hero{background:linear-gradient(150deg,var(--emerald-dark),var(--emerald) 70%,#14805f);color:var(--cream);padding-block:4rem}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center}
+.lead{font-size:1.15rem;max-width:34rem}
+.art{width:100%;height:auto}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{display:inline-block;padding:.75rem 1.3rem;border-radius:8px;border:2px solid transparent;font:700 1rem Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn-light{background:var(--cream);color:#073f2f}
+.btn-line{border-color:var(--cream);color:var(--cream)}
+.btn-solid{background:var(--btn);color:#fff}
+
+.classes{padding-block:3.5rem;background:linear-gradient(var(--bg),var(--soft))}
+.courses{list-style:none;padding:0;margin:1.8rem 0 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);border-block:2px solid var(--accent)}
+.courses li{padding:1.2rem 1rem;display:flex;flex-direction:column}
+.courses li+li{border-left:1px solid var(--line)}
+.courses p{margin:0 0 .8rem;flex:1}
+.courses strong{color:var(--accent-ink)}
+.filters{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end}
+.filters>div{flex:1 1 180px;min-width:0}
+.pick{border:1px solid var(--accent);background:var(--bg);color:var(--accent-ink);border-radius:999px;padding:.45rem 1rem;font:700 .95rem Figtree,system-ui,sans-serif;cursor:pointer}
+.pick:hover,.pick[aria-pressed="true"]{background:var(--btn);color:#fff}
+.seat{display:inline-block;border-radius:6px;padding:0 .5rem;font-size:.85rem;font-weight:700;background:var(--ok-bg);color:var(--ok-fg)}
+.seat.few{background:var(--few-bg);color:var(--few-fg)}
+.seat.full{background:var(--full-bg);color:var(--full-fg)}
+.empty{background:var(--surface);padding:1rem}
+.studio{margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1.5rem;background:var(--emerald-dark);color:var(--cream);border-radius:14px;padding:1.5rem}
+.tool-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.6rem}
+input[type=range]{padding:0;accent-color:#e0a100}
+.beat{width:16px;height:16px;border-radius:50%;border:2px solid currentColor}
+.beat.on{background:#e0a100}
+.studio .error{color:#ffd1ce;grid-column:1/-1;min-height:0}
+.preview{background:var(--surface);border:2px dashed var(--accent);border-radius:12px;padding:1.2rem;margin-top:1.2rem;overflow-wrap:anywhere}
+.preview dt{font-weight:700}
+.preview dd{margin:0 0 .5rem;white-space:pre-wrap}
+.picked{color:var(--accent-ink);font-weight:700;margin:0}
+.backdrop{position:fixed;inset:0;background:#0008;z-index:9}
+.status{margin:.8rem 0}
+table{width:100%;border-collapse:collapse;background:var(--surface)}
+caption{text-align:left;font-weight:700;padding-block:.4rem}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line2)}
+th{background:var(--btn);color:#fff}
+
+.enquiry{padding-block:3.5rem;background:var(--soft)}
+.enquiry-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:2.5rem;align-items:start}
+address{font-style:normal;margin-block:1.2rem}
+.demo{font-size:.9rem;border-top:1px solid var(--accent);padding-top:.8rem}
+form{background:var(--bg);padding:1.6rem;border-radius:14px;min-width:0}
+.hint{margin-top:0}
+.field{margin-bottom:.5rem}
+label{display:block;font-weight:700}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--fieldline);border-radius:6px;padding:.6rem .7rem}
+[aria-invalid="true"]{border:2px solid var(--error)}
+.error{color:var(--error);margin:.2rem 0 0;min-height:1.3em;font-size:.9rem}
+.summary{border:2px solid var(--error);color:var(--error);border-radius:8px;padding:.7rem 1rem;margin-bottom:1rem}
+footer{background:var(--emerald-dark);color:var(--cream);padding-block:1.5rem;font-size:.9rem}
+
+@media (max-width:860px){
+  .hero-grid,.enquiry-grid{grid-template-columns:minmax(0,1fr)}
+  .courses{grid-template-columns:minmax(0,1fr)}
+  .courses li+li{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:1000px){
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table,tbody,tr,td,caption{display:block}
+  table{background:none}
+  tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:.8rem;padding:.4rem 0}
+  tr[hidden]{display:none}
+  td{display:flex;justify-content:space-between;gap:1rem;border:0;padding:.25rem .9rem;text-align:right}
+  td::before{content:attr(data-label);font-weight:700}
+}
+@media (max-width:700px){
+  .brand{font-size:1rem}
+  .js .menu-btn{display:block;position:relative;z-index:11}
+  nav{flex-direction:column;gap:0;width:100%}
+  .js nav{position:fixed;top:0;right:0;bottom:0;width:min(280px,80vw);padding:5rem 1.5rem 1rem;background:var(--emerald-dark);visibility:hidden;transform:translateX(100%);overflow-y:auto}
+  .js nav.open{visibility:visible;transform:none}
+  .ready nav{transition:transform .2s,visibility .2s}
+  nav a{padding:.8rem 0;border-top:1px solid #ffffff33}
+  body.locked{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ready nav{transition:none}}
+.pick,.seat{white-space:nowrap}th,td{padding-inline:.7rem}
+
+/* v2 additions */
+.tools{display:flex;align-items:center;gap:.6rem}
+.theme-btn{background:none;color:inherit;border:1px solid currentColor;border-radius:6px;padding:.4rem .8rem;font:inherit;font-size:.9rem;cursor:pointer}
+nav a[aria-current="true"]{border-bottom:2px solid #e0a100}
+.faq{margin-top:1.8rem}
+.faq h3{font-size:1.2rem}
+.faq details{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-bottom:.5rem;padding:.2rem 1rem}
+.faq summary{cursor:pointer;font-weight:700;padding:.6rem 0}
+.faq details p{margin:0 0 .8rem}
+.counter{font-size:.85rem;margin:.2rem 0 0;text-align:right}
+.preview-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:8;background:var(--btn);color:#fff;border:2px solid var(--cream);border-radius:999px;padding:.55rem 1rem;font:700 .9rem Figtree,system-ui,sans-serif;cursor:pointer}
+.totop[hidden]{display:none}
+@media (max-width:700px){.js .tools{margin-left:auto;margin-right:.5rem}.theme-btn{padding:.4rem .6rem}.brand{white-space:nowrap}}
+main:focus{outline:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#home"><span aria-hidden="true">&#9834;</span> Raga &amp; Riff Academy</a>
+    <div class="tools"><button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">Dark mode</button></div>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#classes">Classes &amp; schedule</a>
+      <a href="#enquiry">Book a trial</a>
+    </nav>
+  </div>
+</header>
+<div class="backdrop" id="backdrop" hidden></div>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title">Structured music lessons, from first note to confident player</h1>
+        <p class="lead">Classical vocal and instrumental training, guitar and piano foundations, and modern production and ear-training workshops for beginner and intermediate learners in Willowmere.</p>
+        <p class="actions">
+          <a class="btn btn-light" href="#enquiry">Book a free trial</a>
+          <a class="btn btn-line" href="#classes">View class schedule</a>
+        </p>
+      </div>
+      <svg class="art" viewBox="0 0 360 260" role="img" aria-label="Sound wave with the notes Sa Re Ga Ma Pa">
+        <rect width="360" height="260" rx="24" fill="#f7f6ef"/>
+        <g fill="#0b5d45"><rect x="20" y="101.0" width="7" height="18" rx="3.5"/><rect x="33" y="93.0" width="7" height="34" rx="3.5"/><rect x="46" y="81.0" width="7" height="58" rx="3.5"/><rect x="59" y="90.0" width="7" height="40" rx="3.5"/><rect x="72" y="72.0" width="7" height="76" rx="3.5"/><rect x="85" y="54.0" width="7" height="112" rx="3.5"/><rect x="98" y="67.0" width="7" height="86" rx="3.5"/><rect x="111" y="84.0" width="7" height="52" rx="3.5"/><rect x="124" y="61.0" width="7" height="98" rx="3.5"/><rect x="137" y="40.0" width="7" height="140" rx="3.5"/><rect x="150" y="56.0" width="7" height="108" rx="3.5"/><rect x="163" y="78.0" width="7" height="64" rx="3.5"/><rect x="176" y="66.0" width="7" height="88" rx="3.5"/><rect x="189" y="47.0" width="7" height="126" rx="3.5"/><rect x="202" y="63.0" width="7" height="94" rx="3.5"/><rect x="215" y="81.0" width="7" height="58" rx="3.5"/><rect x="228" y="74.0" width="7" height="72" rx="3.5"/><rect x="241" y="87.0" width="7" height="46" rx="3.5"/><rect x="254" y="58.0" width="7" height="104" rx="3.5"/><rect x="267" y="75.0" width="7" height="70" rx="3.5"/><rect x="280" y="88.0" width="7" height="44" rx="3.5"/><rect x="293" y="82.0" width="7" height="56" rx="3.5"/><rect x="306" y="95.0" width="7" height="30" rx="3.5"/><rect x="319" y="91.0" width="7" height="38" rx="3.5"/><rect x="332" y="100.0" width="7" height="20" rx="3.5"/></g>
+        <text x="180" y="225" text-anchor="middle" fill="#0b5d45" font-size="20" font-family="Georgia, serif">Sa · Re · Ga · Ma · Pa</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="classes" id="classes" aria-labelledby="classes-title">
+    <div class="wrap">
+      <h2 id="classes-title">Courses and batch schedule</h2>
+      <p>Filter the batches, then choose one to fill it into the trial form.</p>
+      <ul class="courses"><li><h3>Acoustic &amp; Electric Guitar</h3><p>Open chords, rhythm, lead basics and tone.</p><strong>&#8377;2,200 / month</strong></li><li><h3>Hindustani / Western Vocals</h3><p>Riyaz, breath control, raags, scales and performance.</p><strong>&#8377;2,000 / month</strong></li><li><h3>Keyboard &amp; Music Theory</h3><p>Two-hand technique, notation, chords and harmony.</p><strong>&#8377;2,400 / month</strong></li><li><h3>Rhythm &amp; Ear Training</h3><p>Taals, intervals, listening drills and production workshops.</p><strong>&#8377;1,800 / month</strong></li></ul>
+      <div class="filters">
+        <div><label for="f-days">Days</label><select id="f-days"><option value="all">All days</option><option value="weekday">Weekdays</option><option value="weekend">Weekend batch</option></select></div>
+        <div><label for="f-instrument">Instrument</label><select id="f-instrument"><option value="all">All instruments</option><option value="Guitar">Guitar</option><option value="Vocals">Vocals</option><option value="Keyboard">Keyboard &amp; theory</option><option value="Rhythm">Rhythm &amp; ear training</option></select></div>
+        <div><label for="f-level">Skill level</label><select id="f-level"><option value="all">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option></select></div>
+        <button type="button" id="f-reset" class="pick">Reset filters</button>
+      </div>
+      <p id="schedule-status" class="status" role="status">Showing 8 of 8 batches.</p>
+      <table>
+        <caption>Batch schedule (IST). Seat numbers are sample data.</caption>
+        <thead><tr><th scope="col">Class</th><th scope="col">Days</th><th scope="col">Time</th><th scope="col">Level</th><th scope="col">Instructor</th><th scope="col">Seats</th><th scope="col">Action</th></tr></thead>
+        <tbody id="schedule">
+          <tr data-batch="G1" data-instrument="Guitar" data-days="weekday" data-level="Beginner" data-name="Acoustic & Electric Guitar, Mon, Wed, 5:00–6:00 PM">
+            <td data-label="Class">Acoustic & Electric Guitar</td><td data-label="Days">Mon, Wed</td><td data-label="Time">5:00–6:00 PM</td><td data-label="Level">Beginner</td><td data-label="Instructor">Arjun Vale</td><td data-label="Seats"><span class="seat few">3 seats left</span></td>
+            <td data-label=""><button type="button" class="pick" aria-label="Choose batch: Acoustic & Electric Guitar, Mon, Wed, Beginner">Choose batch</button></td>
+          </tr>
+          <tr data-batch="G2" data-instrument="Guitar" data-days="weekend" data-level="Intermediate" data-name="Acoustic & Electric Guitar, Sat, 10:00–11:30 AM">
+            <td data-label="Class">Acoustic & Electric Guitar</td><td data-label="Days">Sat</td><td data-label="Time">10:00–11:30 AM</td><td data-label="Level">Intermediate</td><td data-label="Instructor">Arjun Vale</td><td data-label="Seats"><span class="seat open">Open</span></td>
+            <td data-label=""><button type="button" class="pick" aria-label="Choose batch: Acoustic & Electric Guitar, Sat, Intermediate">Choose batch</button></td>
+          </tr>
+          <tr data-batch="V1" data-instrument="Vocals" data-days="weekday" data-level="Beginner" data-name="Hindustani Vocals, Tue, Thu, 4:30–5:30 PM">
+            <td data-label="Class">Hindustani Vocals</td><td data-label="Days">Tue, Thu</td><td data-label="Time">4:30–5:30 PM</td><td data-label="Level">Beginner</td><td data-label="Instructor">Meera Linden</td><td data-label="Seats"><span class="seat open">Open</span></td>
+            <td data-label=""><button type="button" class="pick" aria-label="Choose batch: Hindustani Vocals, Tue, Thu, Beginner">Choose batch</button></td>
+          </tr>
+          <tr data-batch="V2" data-instrument="Vocals" data-days="weekend" data-level="Intermediate" data-name="Western Vocals, Sun, 10:00–11:00 AM">
+            <td data-label="Class">Western Vocals</td><td data-label="Days">Sun</td><td data-label="Time">10:00–11:00 AM</td><td data-label="Level">Intermediate</td><td data-label="Instructor">Elena Marsh</td><td data-label="Seats"><span class="seat full">Full, waitlist</span></td>
+            <td data-label=""><button type="button" class="pick" aria-label="Join waitlist: Western Vocals, Sun, Intermediate">Join waitlist</button></td>
+          </tr>
+          <tr data-batch="K1" data-instrument="Keyboard" data-days="weekday" data-level="Beginner" data-name="Keyboard & Music Theory, Wed, Fri, 6:00–7:00 PM">
+            <td data-label="Class">Keyboard & Music Theory</td><td data-label="Days">Wed, Fri</td><td data-label="Time">6:00–7:00 PM</td><td data-label="Level">Beginner</td><td data-label="Instructor">Nisha Rowan</td><td data-label="Seats"><span class="seat open">Open</span></td>
+            <td data-label=""><button type="button" class="pick" aria-label="Choose batch: Keyboard & Music Theory, Wed, Fri, Beginner">Choose batch</button></td>
+          </tr>
+          <tr data-batch="K2" data-instrument="Keyboard" data-days="weekend" data-level="Intermediate" data-name="Keyboard & Music Theory, Sat, 11:30 AM–1:00 PM">
+            <td data-label="Class">Keyboard & Music Theory</td><td data-label="Days">Sat</td><td data-label="Time">11:30 AM–1:00 PM</td><td data-label="Level">Intermediate</td><td data-label="Instructor">Nisha Rowan</td><td data-label="Seats"><span class="seat few">2 seats left</span></td>
+            <td data-label=""><button type="button" class="pick" aria-label="Choose batch: Keyboard & Music Theory, Sat, Intermediate">Choose batch</button></td>
+          </tr>
+          <tr data-batch="R1" data-instrument="Rhythm" data-days="weekday" data-level="Beginner" data-name="Rhythm & Ear Training, Fri, 5:00–6:00 PM">
+            <td data-label="Class">Rhythm & Ear Training</td><td data-label="Days">Fri</td><td data-label="Time">5:00–6:00 PM</td><td data-label="Level">Beginner</td><td data-label="Instructor">Kabir Fern</td><td data-label="Seats"><span class="seat open">Open</span></td>
+            <td data-label=""><button type="button" class="pick" aria-label="Choose batch: Rhythm & Ear Training, Fri, Beginner">Choose batch</button></td>
+          </tr>
+          <tr data-batch="R2" data-instrument="Rhythm" data-days="weekend" data-level="Intermediate" data-name="Production & Ear Training Workshop, Sun, 11:30 AM–1:00 PM">
+            <td data-label="Class">Production & Ear Training Workshop</td><td data-label="Days">Sun</td><td data-label="Time">11:30 AM–1:00 PM</td><td data-label="Level">Intermediate</td><td data-label="Instructor">Kabir Fern</td><td data-label="Seats"><span class="seat few">4 seats left</span></td>
+            <td data-label=""><button type="button" class="pick" aria-label="Choose batch: Production & Ear Training Workshop, Sun, Intermediate">Choose batch</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No batch matches these filters. Reset the filters to see all batches.</p>
+      <div class="studio" aria-labelledby="studio-title" role="group">
+        <div><h3 id="studio-title">Practice corner</h3><p>A metronome and a reference tone. Sound stays off until you press a button.</p></div>
+        <div class="tool">
+          <label for="bpm">Tempo: <output id="bpm-out">80</output> BPM</label>
+          <input type="range" id="bpm" min="40" max="208" value="80">
+          <div class="tool-row"><button type="button" id="metro" class="pick" aria-pressed="false">Start metronome</button><button type="button" id="tap" class="pick">Tap tempo</button><span id="beat" class="beat" aria-hidden="true"></span></div>
+        </div>
+        <div class="tool">
+          <label for="note">Reference note</label>
+          <select id="note"><option value="261.63">Sa (C4)</option><option value="293.66">Re (D4)</option><option value="329.63">Ga (E4)</option><option value="392">Pa (G4)</option><option value="440" selected>A4, 440 Hz</option></select>
+          <div class="tool-row"><button type="button" id="tone" class="pick" aria-pressed="false">Play tone</button></div>
+        </div>
+        <p id="audio-msg" class="error" role="status"></p>
+      </div>
+      <div class="faq">
+        <h3>Questions parents and new students ask</h3>
+        <details><summary>Do I need my own instrument?</summary><p>No. Guitars, keyboards and percussion are available in class. We suggest buying your own after the first month.</p></details>
+        <details><summary>What happens in the free trial?</summary><p>You join one regular batch for an hour, meet the instructor and get a short level check. There is no payment or commitment.</p></details>
+        <details><summary>Can I change batch later?</summary><p>Yes. You can move to another batch with open seats once a month.</p></details>
+        <details><summary>Is anything on this site real?</summary><p>No. This is a demonstration with a fictional academy, sample seat numbers and a form that sends nothing.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="enquiry" id="enquiry" aria-labelledby="enquiry-title">
+    <div class="wrap enquiry-grid">
+      <div>
+        <h2 id="enquiry-title">Enquire or book a trial</h2>
+        <p>Tell us what you want to play and what you hope to achieve.</p>
+        <address>Raga &amp; Riff Academy<br>12 Banyan Lane, Willowmere<br>Open every day, 10 AM to 7 PM</address>
+        <p class="demo">Demonstration site. The academy, people and address are fictional, and the form sends and stores nothing.</p>
+        <div class="preview" id="preview" tabindex="-1" hidden>
+          <h3>Enquiry Preview (Demo Only)</h3>
+          <p>Your details passed all checks. Nothing was sent or saved.</p>
+          <dl id="preview-list"></dl>
+          <div class="preview-actions"><button type="button" id="preview-copy" class="pick">Copy summary</button><button type="button" id="preview-clear" class="pick">Clear preview</button><span id="copy-msg" role="status"></span></div>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <p class="hint">All fields are required.</p>
+        <p id="picked" class="picked" role="status"></p>
+        <div id="summary" class="summary" role="alert" hidden></div>
+        <div class="field"><label for="name">Student name</label><input id="name" name="name" required aria-describedby="name-error" autocomplete="name"><p class="error" id="name-error" aria-live="polite"></p></div>
+        <div class="field"><label for="contact">Email or mobile number</label><input id="contact" name="contact" required aria-describedby="contact-error" autocomplete="email"><p class="error" id="contact-error" aria-live="polite"></p></div>
+        <div class="field"><label for="choice">Preferred instrument or batch</label><select id="choice" name="choice" required aria-describedby="choice-error"><option value="">Select one</option><optgroup label="Instrument, any batch"><option value="Guitar">Guitar</option><option value="Vocals">Vocals</option><option value="Keyboard">Keyboard &amp; theory</option><option value="Rhythm">Rhythm &amp; ear training</option></optgroup><optgroup label="Specific batch"><option value="G1">Acoustic & Electric Guitar · Mon, Wed · Beginner</option><option value="G2">Acoustic & Electric Guitar · Sat · Intermediate</option><option value="V1">Hindustani Vocals · Tue, Thu · Beginner</option><option value="V2">Western Vocals · Sun · Intermediate (waitlist)</option><option value="K1">Keyboard & Music Theory · Wed, Fri · Beginner</option><option value="K2">Keyboard & Music Theory · Sat · Intermediate</option><option value="R1">Rhythm & Ear Training · Fri · Beginner</option><option value="R2">Production & Ear Training Workshop · Sun · Intermediate</option></optgroup></select><p class="error" id="choice-error" aria-live="polite"></p></div>
+        <div class="field"><label for="level">Skill level</label><select id="level" name="level" required aria-describedby="level-error"><option value="">Select your level</option><option>Beginner</option><option>Intermediate</option><option>Not sure yet</option></select><p class="error" id="level-error" aria-live="polite"></p></div>
+        <div class="field"><label for="message">Message or goals</label><textarea id="message" name="message" required aria-describedby="message-error message-count" rows="4" maxlength="500"></textarea><p class="counter" id="message-count">0 / 500</p><p class="error" id="message-error" aria-live="polite"></p></div>
+        <button class="btn btn-solid" type="submit">Preview my enquiry</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Raga &amp; Riff Academy (fictional). Built for demonstration.</div></footer>
+<button type="button" class="totop" id="totop" hidden>Back to top</button>
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+  // Enable the drawer slide only after first paint, so it does not animate on load.
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("ready")));
+  const $ = (id) => document.getElementById(id);
+
+  /* Mobile drawer */
+  const menuBtn = $("menu-btn"), nav = $("nav"), backdrop = $("backdrop");
+  const outside = [$("main"), document.querySelector("footer"), document.querySelector(".brand"), $("totop"), $("theme-btn")];
+  const isOpen = () => nav.classList.contains("open");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    document.body.classList.toggle("locked", open);
+    backdrop.hidden = !open;
+    outside.forEach((el) => { el.inert = open; });
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "Close" : "Menu";
+  }
+  menuBtn.addEventListener("click", () => setMenu(!isOpen()));
+  backdrop.addEventListener("click", () => { setMenu(false); menuBtn.focus(); });
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (!isOpen()) return;
+    if (e.key === "Escape") { setMenu(false); menuBtn.focus(); return; }
+    if (e.key !== "Tab") return;
+    const items = [menuBtn, ...nav.querySelectorAll("a")];
+    let i = items.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+    e.preventDefault();
+    items[(i + items.length) % items.length].focus();
+  });
+  matchMedia("(min-width: 701px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+
+  /* Schedule filters */
+  const rows = [...document.querySelectorAll("#schedule tr")];
+  const filters = { days: $("f-days"), instrument: $("f-instrument"), level: $("f-level") };
+  function applyFilters() {
+    let shown = 0;
+    rows.forEach((row) => {
+      row.hidden = !Object.entries(filters).every(([key, sel]) => sel.value === "all" || row.dataset[key] === sel.value);
+      if (!row.hidden) shown++;
+    });
+    $("empty").hidden = shown > 0;
+    $("schedule-status").textContent = "Showing " + shown + " of " + rows.length + " batches.";
+  }
+  Object.values(filters).forEach((s) => s.addEventListener("change", applyFilters));
+  $("f-reset").addEventListener("click", () => {
+    Object.values(filters).forEach((s) => { s.value = "all"; });
+    applyFilters();
+  });
+
+  /* Enquiry form. Data stays in this page only. */
+  const form = $("form"), summary = $("summary"), preview = $("preview"), picked = $("picked");
+  const rules = {
+    name: (v) => /^[\p{L}\p{M}][\p{L}\p{M} .'-]+$/u.test(v) ? "" : "Enter the student's name using at least 2 letters.",
+    contact: (v) => {
+      if (!v) return "Enter an email address or mobile number.";
+      if (v.includes("@")) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Enter an email address such as name@example.com.";
+      return /^(\+91)?[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")) ? "" : "Enter a valid email, or a 10-digit mobile number starting with 6 to 9.";
+    },
+    choice: (v) => v ? "" : "Select an instrument or batch.",
+    level: (v) => v ? "" : "Select a skill level.",
+    message: (v) => v.length >= 10 ? "" : "Write at least 10 characters about your goals."
+  };
+  function validate(id) {
+    const field = $(id), message = rules[id](field.value.trim());
+    field.setAttribute("aria-invalid", String(Boolean(message)));
+    $(id + "-error").textContent = message;
+    return !message;
+  }
+  function refreshSummary() {
+    if (!form.querySelector('[aria-invalid="true"]')) summary.hidden = true;
+  }
+  Object.keys(rules).forEach((id) => {
+    $(id).addEventListener("blur", () => { validate(id); refreshSummary(); });
+    $(id).addEventListener("input", () => {
+      preview.hidden = true;
+      if ($(id).getAttribute("aria-invalid") === "true") { validate(id); refreshSummary(); }
+    });
+  });
+
+  rows.forEach((row) => row.querySelector("button").addEventListener("click", () => {
+    $("choice").value = row.dataset.batch;
+    $("level").value = row.dataset.level;
+    validate("choice"); validate("level"); refreshSummary();
+    preview.hidden = true;
+    picked.textContent = "Selected: " + row.dataset.name;
+    $("enquiry").scrollIntoView();
+    $("name").focus({ preventScroll: true });
+  }));
+  $("choice").addEventListener("change", () => { picked.textContent = ""; });
+
+  // Keep focus on the field while Submit is pressed, so a blur error cannot move the button mid-click.
+  form.querySelector('[type="submit"]').addEventListener("mousedown", (e) => e.preventDefault());
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter((id) => !validate(id));
+    summary.hidden = bad.length === 0;
+    if (bad.length) {
+      preview.hidden = true;
+      summary.textContent = "Please correct " + bad.length + (bad.length === 1 ? " field." : " fields.");
+      $(bad[0]).focus();
+      return;
+    }
+    const list = $("preview-list");
+    list.textContent = "";
+    [["Student", $("name").value], ["Contact", $("contact").value],
+     ["Instrument or batch", $("choice").selectedOptions[0].textContent],
+     ["Skill level", $("level").value], ["Goals", $("message").value]].forEach(([term, value]) => {
+      const dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = term; dd.textContent = value.trim();
+      list.append(dt, dd);
+    });
+    form.reset();
+    picked.textContent = "";
+    form.querySelectorAll("[aria-invalid]").forEach((f) => f.removeAttribute("aria-invalid"));
+    preview.hidden = false;
+    preview.focus();
+  });
+  $("preview-clear").addEventListener("click", () => {
+    $("preview-list").textContent = "";
+    preview.hidden = true;
+    $("name").focus();
+  });
+
+
+  /* Theme toggle. Follows the device setting until pressed; not stored. */
+  const themeBtn = $("theme-btn"), root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+  function showTheme() {
+    themeBtn.setAttribute("aria-pressed", String(isDark()));
+    themeBtn.textContent = isDark() ? "Light" : "Dark";
+    themeBtn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
+  }
+  themeBtn.addEventListener("click", () => { root.dataset.theme = isDark() ? "light" : "dark"; showTheme(); });
+  mq.addEventListener("change", showTheme);
+  showTheme();
+
+  /* Highlight the current section in the menu */
+  const links = [...nav.querySelectorAll("a")];
+  if ("IntersectionObserver" in window) {
+    const seen = new Map();
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => seen.set(en.target.id, en.intersectionRatio));
+      const top = [...seen].sort((a, b) => b[1] - a[1])[0];
+      links.forEach((a) => a.toggleAttribute("aria-current", top && top[1] > 0 && a.hash === "#" + top[0]));
+      links.forEach((a) => { if (a.hasAttribute("aria-current")) a.setAttribute("aria-current", "true"); });
+    }, { threshold: [0, .25, .5, .75, 1], rootMargin: "-64px 0px 0px 0px" });
+    document.querySelectorAll("main > section").forEach((sec) => spy.observe(sec));
+  }
+
+  /* Back to top */
+  const totop = $("totop");
+  addEventListener("scroll", () => { totop.hidden = scrollY < 700; }, { passive: true });
+  totop.addEventListener("click", () => { scrollTo({ top: 0 }); $("main").focus({ preventScroll: true }); });
+
+  /* Message counter */
+  const msg = $("message"), count = $("message-count");
+  const updateCount = () => { count.textContent = msg.value.length + " / 500"; };
+  msg.addEventListener("input", updateCount);
+  form.addEventListener("reset", () => setTimeout(updateCount));
+
+  /* Copy preview summary */
+  $("preview-copy").addEventListener("click", async () => {
+    const text = [...$("preview-list").children].map((n) => n.tagName === "DT" ? n.textContent + ": " : n.textContent + "\n").join("");
+    const note = $("copy-msg");
+    try { await navigator.clipboard.writeText(text); note.textContent = "Copied."; }
+    catch { note.textContent = "Copy is not available here. Select the text above instead."; }
+  });
+
+  /* Metronome and reference tone (Web Audio, silent until pressed) */
+  let ctx, metroTimer = null, osc = null, taps = [];
+  const metroBtn = $("metro"), toneBtn = $("tone"), bpm = $("bpm"), beat = $("beat");
+  function audio() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { $("audio-msg").textContent = "This browser cannot play audio."; return null; }
+    ctx = ctx || new AC();
+    ctx.resume();
+    return ctx;
+  }
+  function click() {
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.frequency.value = 1000;
+    g.gain.setValueAtTime(0.2, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + 0.06);
+    beat.classList.add("on");
+    setTimeout(() => beat.classList.remove("on"), 90);
+  }
+  function setMetro(on) {
+    clearInterval(metroTimer); metroTimer = null;
+    if (on && !audio()) return;
+    if (on) { click(); metroTimer = setInterval(click, 60000 / Number(bpm.value)); }
+    metroBtn.setAttribute("aria-pressed", String(on));
+    metroBtn.textContent = on ? "Stop metronome" : "Start metronome";
+  }
+  function setTone(on) {
+    if (osc) { osc.stop(); osc = null; }
+    if (on) {
+      if (!audio()) return;
+      const g = ctx.createGain();
+      g.gain.value = 0.12;
+      osc = ctx.createOscillator();
+      osc.frequency.value = Number($("note").value);
+      osc.connect(g).connect(ctx.destination);
+      osc.start();
+    }
+    toneBtn.setAttribute("aria-pressed", String(on));
+    toneBtn.textContent = on ? "Stop tone" : "Play tone";
+  }
+  function showBpm() {
+    $("bpm-out").textContent = bpm.value;
+    if (metroTimer) setMetro(true);
+  }
+  metroBtn.addEventListener("click", () => setMetro(!metroTimer));
+  toneBtn.addEventListener("click", () => setTone(!osc));
+  bpm.addEventListener("input", showBpm);
+  $("note").addEventListener("change", () => { if (osc) setTone(true); });
+  $("tap").addEventListener("click", () => {
+    const now = performance.now();
+    if (taps.length && now - taps[taps.length - 1] > 2000) taps = [];
+    taps = [...taps, now].slice(-5);
+    if (taps.length < 2) return;
+    bpm.value = Math.round(60000 / ((now - taps[0]) / (taps.length - 1)));
+    showBpm();
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { setMetro(false); setTone(false); } });
+})();
+</script>
+</body>
+</html>
